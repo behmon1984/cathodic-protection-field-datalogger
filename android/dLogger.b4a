@@ -1,0 +1,428 @@
+﻿Build1=Default,rapco.dlogger
+File1=advSearch1.png
+File10=Anode2.png
+File100=VtpCs2.png
+File101=VtpOff1.png
+File102=VtpOff2.png
+File103=VtpOP1.png
+File104=VtpOP2.png
+File105=wp01.jpg
+File106=wpLogo.png
+File11=anVOff1.png
+File12=anVOff3.png
+File13=anVOn1.png
+File14=anVOn3.png
+File15=anVTOut1.png
+File16=anVTOut3.png
+File17=C2V.mp4
+File18=CAnode1.png
+File19=CAnode2.png
+File2=advSearch2.png
+File20=Counter1.png
+File21=Counter2.png
+File22=CPS1.png
+File23=CPS2.png
+File24=CTOut1.png
+File25=CTOut2.png
+File26=CTOut3.png
+File27=dLogger.db
+File28=historyCard_Cnt.bal
+File29=historyCard_I.bal
+File3=anCCasing1.png
+File30=historyCard_V.bal
+File31=Insert.png
+File32=layAbout.bal
+File33=layAdmin.bal
+File34=layChangePassword.bal
+File35=layHelp.bal
+File36=layLogin.bal
+File37=laySA_Exprot.bal
+File38=laySA_Import.bal
+File39=laySM_Anodes.bal
+File4=anCCasing2.png
+File40=laySM_CPS.bal
+File41=laySM_LineInsulation.bal
+File42=laySM_Point.bal
+File43=laySM_StationInsulation.bal
+File44=laySMg_Counter.bal
+File45=laySMg_Current.bal
+File46=laySMg_Voltage.bal
+File47=laySU_card.bal
+File48=laySU_ChangeLocation.bal
+File49=laySU_List.bal
+File5=anCTotal1.png
+File50=laySU_Search.bal
+File51=layTips.bal
+File52=layUSBLog.bal
+File53=layUser.bal
+File54=liConnVolt1.png
+File55=liConnVolt2.png
+File56=liCurr1.png
+File57=liCurr2.png
+File58=LineInsulation1.png
+File59=LineInsulation2.png
+File6=anCTotal2.png
+File60=liVolt11.png
+File61=liVolt12.png
+File62=liVolt21.png
+File63=liVolt22.png
+File64=livoltoff1.png
+File65=livoltoff2.png
+File66=pInsert.png
+File67=PNafter.png
+File68=PNbefore.png
+File69=Point1.png
+File7=anCTrans1.png
+File70=Point2.png
+File71=siInVoltage1.png
+File72=siInVoltage2.png
+File73=siMech1Voltage1.png
+File74=siMech1Voltage2.png
+File75=siMech2Voltage1.png
+File76=siMech2Voltage2.png
+File77=siOutVoltage1.png
+File78=siOutVoltage2.png
+File79=siVoltageOff1.png
+File8=anCTrans2.png
+File80=siVoltageOff2.png
+File81=StationInsulation1.png
+File82=StationInsulation2.png
+File83=V1tp1.png
+File84=V1tp2.png
+File85=V2C.mp4
+File86=V2tp1.png
+File87=V2tp2.png
+File88=Vdp1.png
+File89=Vdp2.png
+File9=Anode1.png
+File90=Vdp3.png
+File91=VTOff1.png
+File92=VTOff2.png
+File93=VTOff3.png
+File94=VTOut1.png
+File95=VTOut2.png
+File96=VTOut3.png
+File97=Vtp1.png
+File98=Vtp2.png
+File99=VtpCs1.png
+FileGroup1=Default Group
+FileGroup10=UserIcons
+FileGroup100=Test Point
+FileGroup101=Test Point
+FileGroup102=Test Point
+FileGroup103=Test Point
+FileGroup104=Test Point
+FileGroup105=New Group
+FileGroup106=New Group
+FileGroup11=Anodes
+FileGroup12=Anodes
+FileGroup13=Anodes
+FileGroup14=Anodes
+FileGroup15=Anodes
+FileGroup16=Anodes
+FileGroup17=Videos
+FileGroup18=CPS
+FileGroup19=CPS
+FileGroup2=Default Group
+FileGroup20=CPS
+FileGroup21=CPS
+FileGroup22=UserIcons
+FileGroup23=UserIcons
+FileGroup24=CPS
+FileGroup25=CPS
+FileGroup26=CPS
+FileGroup27=Default Group
+FileGroup28=Default Group
+FileGroup29=Default Group
+FileGroup3=Anodes
+FileGroup30=Default Group
+FileGroup31=UserIcons
+FileGroup32=Default Group
+FileGroup33=Default Group
+FileGroup34=Default Group
+FileGroup35=Default Group
+FileGroup36=Default Group
+FileGroup37=Default Group
+FileGroup38=Default Group
+FileGroup39=Default Group
+FileGroup4=Anodes
+FileGroup40=Default Group
+FileGroup41=Default Group
+FileGroup42=Default Group
+FileGroup43=Default Group
+FileGroup44=Default Group
+FileGroup45=Default Group
+FileGroup46=Default Group
+FileGroup47=Default Group
+FileGroup48=Default Group
+FileGroup49=Default Group
+FileGroup5=Anodes
+FileGroup50=Default Group
+FileGroup51=Default Group
+FileGroup52=Default Group
+FileGroup53=Default Group
+FileGroup54=LineInsulation
+FileGroup55=LineInsulation
+FileGroup56=LineInsulation
+FileGroup57=LineInsulation
+FileGroup58=UserIcons
+FileGroup59=UserIcons
+FileGroup6=Anodes
+FileGroup60=LineInsulation
+FileGroup61=LineInsulation
+FileGroup62=LineInsulation
+FileGroup63=LineInsulation
+FileGroup64=LineInsulation
+FileGroup65=LineInsulation
+FileGroup66=UserIcons
+FileGroup67=CPS
+FileGroup68=CPS
+FileGroup69=UserIcons
+FileGroup7=Anodes
+FileGroup70=UserIcons
+FileGroup71=StationInsulation
+FileGroup72=StationInsulation
+FileGroup73=StationInsulation
+FileGroup74=StationInsulation
+FileGroup75=StationInsulation
+FileGroup76=StationInsulation
+FileGroup77=StationInsulation
+FileGroup78=StationInsulation
+FileGroup79=StationInsulation
+FileGroup8=Anodes
+FileGroup80=StationInsulation
+FileGroup81=UserIcons
+FileGroup82=UserIcons
+FileGroup83=Test Point
+FileGroup84=Test Point
+FileGroup85=Videos
+FileGroup86=Test Point
+FileGroup87=Test Point
+FileGroup88=CPS
+FileGroup89=CPS
+FileGroup9=UserIcons
+FileGroup90=CPS
+FileGroup91=CPS
+FileGroup92=CPS
+FileGroup93=CPS
+FileGroup94=CPS
+FileGroup95=CPS
+FileGroup96=CPS
+FileGroup97=CPS
+FileGroup98=CPS
+FileGroup99=Test Point
+Group=Default Group
+IconFile=
+Library1=core
+Library10=byteconverter
+Library11=phone
+Library12=reflection
+Library13=vvelib
+Library14=felusbserial
+Library15=usb
+Library16=dialogs
+Library2=appcompat
+Library3=xmllayoutbuilder
+Library4=sql
+Library5=javaobject
+Library6=xui
+Library7=stringfunctions
+Library8=gps
+Library9=stringutils
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: http://www.basic4ppc.com/forum/showthread.php?p=78136~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="7" android:targetSdkVersion="26"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~SetApplicationAttribute(android:supportsRtl, "true")~\n~'End of default text.~\n~~\n~SetApplicationAttribute(android:theme, "@style/MyAppTheme")~\n~~\n~CreateResource(values, themes.xml,~\n~<resources>~\n~    <style name="MyAppTheme" parent="Theme.AppCompat.Light.DarkActionBar">~\n~        <item name="colorPrimary">#FF9800</item>~\n~        <item name="colorPrimaryDark">#F57C00</item>~\n~        <item name="colorAccent">#FFA726</item>~\n~        <item name="windowNoTitle">true</item>~\n~        <item name="windowActionBar">false</item>~\n~		<item name="windowActionModeOverlay">true</item>~\n~    </style>~\n~</resources>~\n~)~\n~~\n~AddPermission(android.permission.ACCESS_FINE_LOCATION)
+Module1=Starter
+Module10=actAdmin
+Module11=actTips
+Module12=actChangeLocation
+Module13=actChangePassword
+Module14=CustomListView
+Module15=actSearch
+Module2=actUser
+Module3=PublicFunctions
+Module4=CalendarUtil
+Module5=actLineInsulation
+Module6=actAnodes
+Module7=actMeasureCPS
+Module8=actMeasurePoint
+Module9=actMeasureStationInsulation
+NumberOfFiles=106
+NumberOfLibraries=16
+NumberOfModules=15
+Version=9.3
+@EndOfDesignText@
+#Region  Project Attributes 
+	#ApplicationLabel: دیتالاگر
+	#VersionCode: 1
+	#VersionName: 
+	'SupportedOrientations possible values: unspecified, landscape or portrait.
+	#SupportedOrientations: portrait
+	#CanInstallToExternalStorage: False
+	'#CustomBuildAction: 1, c:\windows\system32\attrib.exe, +r res\*.* /s
+	
+	'Additional resource folder for the ActionBar Icons
+	#AdditionalRes: ..\resource
+#End Region
+
+#Region  Activity Attributes 
+	#FullScreen: False
+	#IncludeTitle: False
+#End Region
+
+Sub Process_Globals
+	'These global variables will be declared once when the application starts.
+	'These variables can be accessed from all modules.
+	Dim ExitFlag As Boolean = False
+	
+	
+	Dim gps1 As GPS
+	Dim currLocation As Location
+	
+	Dim pDT As String
+	
+End Sub
+
+Sub Globals
+	'These global variables will be redeclared each time the activity is created.
+	'These variables can only be accessed from this module.
+	
+	Private txtPassword As EditText
+	Private btnLogin As Button
+	
+	Dim bgNormal As ColorDrawable
+	Dim bgFocus As ColorDrawable
+	Dim bgError As ColorDrawable
+
+	Private txtDate As EditText
+	Private lblUserPass As Label
+	Private lblAdminPass As Label
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	pDT=CalendarUtil.PersianDate
+	
+	'Do not forget to load the layout file created with the visual designer. For example:
+	Activity.LoadLayout("layLogin")
+	Activity.Title="اعتبارسنجی"
+	
+	bgNormal.Initialize2(Colors.White, 5, 2, Colors.Gray)
+	bgFocus.Initialize2(Colors.White, 5, 2, Colors.RGB(245,124,0))
+	bgError.Initialize2(Colors.White, 5, 2, Colors.Red)
+	
+	txtPassword.Background = bgNormal
+	txtPassword.RequestFocus
+
+End Sub
+
+Sub Activity_Resume
+	If ExitFlag Then
+		Distroy
+	End If
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+	If UserClosed Then
+		Distroy
+	End If
+End Sub
+Sub Distroy
+	CallSub(Starter, "Disconnect")
+	ExitApplication
+End Sub
+
+Sub txtPassword_FocusChanged (HasFocus As Boolean)
+	If HasFocus Then
+		txtPassword.Background = bgFocus
+	Else
+		txtPassword.Background = bgNormal
+	End If
+End Sub
+Sub txtPassword_TextChanged (Old As String, New As String)
+	If New.Length > 10 Then 
+		txtPassword.Text = Old
+		txtPassword.SelectionStart = txtPassword.Text.Length
+		txtPassword.Background = bgError
+	Else
+		txtPassword.Background = bgNormal
+	End If
+End Sub
+Sub txtPassword_EnterPressed
+	btnLogin_Click
+End Sub
+
+Sub btnLogin_Click
+	If Starter.manager.GetDevices.Length = 0 Then
+		ToastMessageShow("عدم اتصال به بورد", True)
+	Else
+		Dim device As UsbDevice = Starter.manager.GetDevices(0) 'assuming that there is exactly one device
+		If Starter.manager.HasPermission(device) = False Then
+			ToastMessageShow("لطفا تایید کنید", True)
+			Starter.manager.RequestPermission(device)
+			
+			Return
+		Else
+			CallSub(Starter, "SerialInit")
+		End If
+	End If
+	
+	Dim autorized As Boolean=False
+	Dim role As String="user"
+	' OTP Password to change User Password
+	If txtPassword.Text.StartsWith("#") Then
+		autorized = CheckOTP("admin", txtPassword.Text)
+		role="admin"
+	Else If txtPassword.Text.StartsWith("*") Then
+		autorized = CheckOTP("user", txtPassword.Text)
+	Else
+		Dim cr As Cursor = Starter.sql.ExecQuery2("SELECT User FROM Login WHERE Password=?", Array As String(txtPassword.Text))
+		autorized = cr.RowCount > 0
+	End If
+	
+	If autorized Then
+		Select role
+			Case "admin"
+				StartActivity(actAdmin)
+			Case "user"
+				If txtPassword.Text.StartsWith("*") Then
+					StartActivity(actChangePassword)
+					actChangePassword.RequesterActivity="login"
+				Else
+					StartActivity(actUser)
+				End If
+		End Select
+	Else
+		Msgbox("کلمه عبور اشتباه است","خطا در اعتبارسنجی")
+	End If
+	PublicFunctions.autorized=autorized
+	
+	txtPassword.Text=""
+	txtPassword.RequestFocus
+	
+	If txtDate.Text.Length>0 Then pDT=txtDate.Text
+End Sub
+
+Sub CheckOTP(User As String, Password As String) As Boolean
+	Dim result As Boolean=False
+	Dim dtD As String=DateTime.GetDayOfWeek(DateTime.Now)
+	Dim dtH As Int=DateTime.GetHour(DateTime.Now)
+	Dim dtM As Int=DateTime.GetMinute(DateTime.Now)
+	
+	If User="user" Then
+		result= Password="*" & (dtD*2) & (dtM) & Round(dtH/2)
+	Else
+		result= Password="#" & (dtD+dtM) & (dtH) & Round(dtM / 2) 
+	End If
+	
+	Return result
+End Sub
+
+
+Sub btnLogin_LongClick
+	txtDate.Text=pDT
+	txtDate.Visible=True
+	
+	Dim dtD As String=DateTime.GetDayOfWeek(DateTime.Now)
+	Dim dtH As Int=DateTime.GetHour(DateTime.Now)
+	Dim dtM As Int=DateTime.GetMinute(DateTime.Now)
+	lblUserPass.Text = "*" & (dtD*2) & (dtM) & Round(dtH/2)
+	lblAdminPass.Text = "#" & (dtD+dtM) & (dtH) & Round(dtM / 2)
+End Sub

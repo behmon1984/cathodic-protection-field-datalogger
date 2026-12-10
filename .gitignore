@@ -1,0 +1,12 @@
+# Build output
+Objects/
+bin/
+obj/
+.vs/
+*.apk
+*.keystore
+*.jks
+# Backups and logs
+*.bak
+*.log
+AutoBackups/

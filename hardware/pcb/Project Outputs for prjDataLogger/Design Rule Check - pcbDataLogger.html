@@ -1,0 +1,716 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD19\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">30/03/2019</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">04:11:10 ?.?</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc" class="file"><acronym title="E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc">E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">120</td></tr>
+</table>
+</td>
+</table><a name="IDPTLDSOXGTIO3LIRABPDLJ4UY5UTUN4PNHDQ0KKWGSYSL4255RVB"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQM5ILQ2I4RWJLI1IF5LK1F4XMOBS1C4TAWZDIYDGREJFAKKUWOWB">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNCMVOPMAKD1BIENXIMFCDFQAJBZCIF5V4DTV3OPWBJSEZ5YEIZPO">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5DNWQNVHCEHVJHZYLQLGFGF0Z3NSG5MGDLWAUEHIMOKFWWDKOAE">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1CRTFWT52YGOOEODAQC5KTLXFJCZPS5USXJV0GEHCTWZGQIJGN5N">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDS0P1OIX0IKDFHMM3EOFNYIDF3HV0UVRU4S3IBJFZFBISXKMU14SM">Width Constraint (Min=0.254mm) (Max=0.762mm) (Preferred=0.381mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNRLMPFSEMRHYPJEWDX05EYODSCFUQTSA5XRTXYF4LBY0AUQBSVOL">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBMTCGB5BCJ1REPNT0WZ1BT3CNJKXQ4W4FGX2YEENULOAY0UJGXIB">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRJOYJOEOBRPSDQBBKAB2MTHPXNHZDQT0ZEAQA5BFSOD5NSDIWC2P">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDR3WWA3A3N423OJJL4XZFNUADHPN3310PYCOEBSCKHFSZ4QQ2UM4I">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1BGEEYUR5UUBCF1KDCQFQ2SPVLTFU135UK0OFNJDL3WAB0JPANJE">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">76</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQ5Q2EGI5VHLKO0XD1NB5USWYKNCHQWS04OG5LUSPE2E4XM3Q21K">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">34</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXOVQWMABMYC3BYRJYJJ2W5ATLK0WY2TM3EAPTCBXNEZKWI14TDXO">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTID2U4FOEVMPO1IMM1ETRNO1BMMJUOUHXZ5CLAMQGRMJNEYIWZED">Room U_Ports (Bounding Region = (54.737mm, 55.753mm, 157.988mm, 108.839mm) (InComponentClass('U_Ports'))</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAJGNVV4VSJTBPTKJ32DJ25ZPBHHVHWFRE2ZI1OHKAD0TO05QVNNM">Room DataLogger (Bounding Region = (54.737mm, 56.134mm, 157.988mm, 109.093mm) (InComponentClass('DataLogger'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZO0YFQODKRQNBS5TO31THQ1KTP5PL2Y4D0MGS1MAWXR4XDVGDCIB">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">120</td>
+</tr>
+</table><br><a name="ID5DNWQNVHCEHVJHZYLQLGFGF0Z3NSG5MGDLWAUEHIMOKFWWDKOAE"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.193mil|Location2.X=3974.981mil|Location1.Y=3294.213mil|Location2.Y=2976.85mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.193mil|Location2.X=3974.981mil|Location1.Y=3294.213mil|Location2.Y=2976.85mil|Absolute=True">Un-Routed Net Constraint: Net VDD Between Track (98.277mm,86.213mm)(98.298mm,86.193mm) on Top Layer And Pad C21-2(98.425mm,73.072mm) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDBMTCGB5BCJ1REPNT0WZ1BT3CNJKXQ4W4FGX2YEENULOAY0UJGXIB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5641.875mil|Location2.X=5768.125mil|Location1.Y=4131.875mil|Location2.Y=4258.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5641.875mil|Location2.X=5768.125mil|Location1.Y=4131.875mil|Location2.Y=4258.125mil|Absolute=True">Hole Size Constraint: (3.175mm &gt; 2.54mm) Pad H1-1(144.907mm,106.553mm) on Multi-Layer Actual Hole Size = 3.175mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2691.875mil|Location2.X=2818.125mil|Location1.Y=4131.875mil|Location2.Y=4258.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2691.875mil|Location2.X=2818.125mil|Location1.Y=4131.875mil|Location2.Y=4258.125mil|Absolute=True">Hole Size Constraint: (3.175mm &gt; 2.54mm) Pad H2-1(69.977mm,106.553mm) on Multi-Layer Actual Hole Size = 3.175mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2641.875mil|Location2.X=2768.125mil|Location1.Y=2231.875mil|Location2.Y=2358.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2641.875mil|Location2.X=2768.125mil|Location1.Y=2231.875mil|Location2.Y=2358.125mil|Absolute=True">Hole Size Constraint: (3.175mm &gt; 2.54mm) Pad H3-1(68.707mm,58.293mm) on Multi-Layer Actual Hole Size = 3.175mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5891.875mil|Location2.X=6018.125mil|Location1.Y=2231.875mil|Location2.Y=2358.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5891.875mil|Location2.X=6018.125mil|Location1.Y=2231.875mil|Location2.Y=2358.125mil|Absolute=True">Hole Size Constraint: (3.175mm &gt; 2.54mm) Pad H4-1(151.257mm,58.293mm) on Multi-Layer Actual Hole Size = 3.175mm</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDR3WWA3A3N423OJJL4XZFNUADHPN3310PYCOEBSCKHFSZ4QQ2UM4I"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4681.69mil|Location2.X=4692.94mil|Location1.Y=3781.691mil|Location2.Y=3792.941mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4681.69mil|Location2.X=4692.94mil|Location1.Y=3781.691mil|Location2.Y=3792.941mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad W1-1(119.021mm,95.101mm) on Top Layer And Pad W1-2(117.961mm,96.161mm) on Top Layer [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4776.69mil|Location2.X=4787.94mil|Location1.Y=3831.691mil|Location2.Y=3842.941mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4776.69mil|Location2.X=4787.94mil|Location1.Y=3831.691mil|Location2.Y=3842.941mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad W2-1(121.434mm,96.371mm) on Top Layer And Pad W2-2(120.374mm,97.431mm) on Top Layer [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3368.43mil|Location2.X=3379.68mil|Location1.Y=3052.816mil|Location2.Y=3064.066mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3368.43mil|Location2.X=3379.68mil|Location1.Y=3052.816mil|Location2.Y=3064.066mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad W3-1(86.451mm,78.486mm) on Top Layer And Pad W3-2(84.951mm,78.486mm) on Top Layer [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3344.375mil|Location2.X=3355.625mil|Location1.Y=3147.816mil|Location2.Y=3159.066mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3344.375mil|Location2.X=3355.625mil|Location1.Y=3147.816mil|Location2.Y=3159.066mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.197mm &lt; 0.254mm) Between Pad W4-1(85.84mm,80.899mm) on Top Layer And Pad W4-2(84.34mm,80.899mm) on Top Layer [Top Solder] Mask Sliver [0.197mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID1BGEEYUR5UUBCF1KDCQFQ2SPVLTFU135UK0OFNJDL3WAB0JPANJE"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4215.854mil|Location2.X=4228.192mil|Location1.Y=3232.078mil|Location2.Y=3243.328mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4215.854mil|Location2.X=4228.192mil|Location1.Y=3232.078mil|Location2.Y=3243.328mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.073mm &lt; 0.254mm) Between Arc (106.807mm,81.59mm) on Top Overlay And Pad C9-1(106.934mm,82.47mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.073mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3100.754mil|Location2.X=3113.092mil|Location1.Y=2414.128mil|Location2.Y=2425.378mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3100.754mil|Location2.X=3113.092mil|Location1.Y=2414.128mil|Location2.Y=2425.378mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.063mm &lt; 0.254mm) Between Arc (78.486mm,60.818mm) on Top Overlay And Pad C13-1(78.486mm,61.769mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.063mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3563.861mil|Location2.X=3575.111mil|Location1.Y=3148.58mil|Location2.Y=3160.703mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3563.861mil|Location2.X=3575.111mil|Location1.Y=3148.58mil|Location2.Y=3160.703mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.05mm &lt; 0.254mm) Between Arc (92.71mm,81.534mm) on Top Overlay And Pad U4-1(91.186mm,81.153mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.05mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3637.237mil|Location2.X=3648.487mil|Location1.Y=3297.545mil|Location2.Y=3308.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3637.237mil|Location2.X=3648.487mil|Location1.Y=3297.545mil|Location2.Y=3308.795mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.253mm &lt; 0.254mm) Between Arc (92.71mm,81.534mm) on Top Overlay And Pad U4-2(92.71mm,82.804mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.253mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3722.441mil|Location2.X=3733.691mil|Location1.Y=3153.027mil|Location2.Y=3165.318mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3722.441mil|Location2.X=3733.691mil|Location1.Y=3153.027mil|Location2.Y=3165.318mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.252mm &lt; 0.254mm) Between Arc (92.71mm,81.534mm) on Top Overlay And Pad U4-3(94.234mm,81.153mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.252mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3082.993mil|Location2.X=3094.243mil|Location1.Y=3155.629mil|Location2.Y=3166.879mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3082.993mil|Location2.X=3094.243mil|Location1.Y=3155.629mil|Location2.Y=3166.879mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.244mm &lt; 0.254mm) Between Pad C10-2(78.612mm,79.518mm) on Multi-Layer And Track (75.835mm,80.518mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.244mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4626.17mil|Location2.X=4633.837mil|Location1.Y=3321.154mil|Location2.Y=3328.82mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4626.17mil|Location2.X=4633.837mil|Location1.Y=3321.154mil|Location2.Y=3328.82mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C1-1(118.364mm,84.93mm) on Top Layer And Text "33pF" (117.856mm,83.439mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4626.17mil|Location2.X=4633.837mil|Location1.Y=3441.115mil|Location2.Y=3448.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4626.17mil|Location2.X=4633.837mil|Location1.Y=3441.115mil|Location2.Y=3448.782mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C1-2(118.364mm,87.63mm) on Top Layer And Text "33pF" (117.856mm,83.439mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4656.89mil|Location2.X=4664.557mil|Location1.Y=3096.147mil|Location2.Y=3103.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4656.89mil|Location2.X=4664.557mil|Location1.Y=3096.147mil|Location2.Y=3103.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C2-1(117.889mm,79.502mm) on Top Layer And Text "33pF" (113.665mm,77.216mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4510.593mil|Location2.X=4518.26mil|Location1.Y=3093.782mil|Location2.Y=3101.449mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4510.593mil|Location2.X=4518.26mil|Location1.Y=3093.782mil|Location2.Y=3101.449mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C2-2(115.189mm,79.502mm) on Top Layer And Text "33pF" (113.665mm,77.216mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3696.144mil|Location2.X=3703.811mil|Location1.Y=2596.147mil|Location2.Y=2603.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3696.144mil|Location2.X=3703.811mil|Location1.Y=2596.147mil|Location2.Y=2603.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C3-1(93.933mm,66.82mm) on Top Layer And Text "33pF" (92.202mm,64.516mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4197.993mil|Location2.X=4209.243mil|Location1.Y=3973.424mil|Location2.Y=3984.674mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4197.993mil|Location2.X=4209.243mil|Location1.Y=3973.424mil|Location2.Y=3984.674mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.244mm &lt; 0.254mm) Between Pad C6-2(106.933mm,100.29mm) on Multi-Layer And Track (104.156mm,101.29mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.244mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4170.891mil|Location2.X=4182.141mil|Location1.Y=3215.044mil|Location2.Y=3226.294mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4170.891mil|Location2.X=4182.141mil|Location1.Y=3215.044mil|Location2.Y=3226.294mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.23mm &lt; 0.254mm) Between Pad C9-1(106.934mm,82.47mm) on Top Layer And Track (104.156mm,81.59mm)(106.172mm,81.59mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.23mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4237.82mil|Location2.X=4249.07mil|Location1.Y=3215.044mil|Location2.Y=3226.294mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4237.82mil|Location2.X=4249.07mil|Location1.Y=3215.044mil|Location2.Y=3226.294mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.23mm &lt; 0.254mm) Between Pad C9-1(106.934mm,82.47mm) on Top Layer And Track (107.442mm,81.59mm)(109.457mm,81.59mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.23mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5975.36mil|Location2.X=5986.61mil|Location1.Y=3563.156mil|Location2.Y=3576.401mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5975.36mil|Location2.X=5986.61mil|Location1.Y=3563.156mil|Location2.Y=3576.401mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.245mm &lt; 0.254mm) Between Pad P6-14(151.257mm,91.313mm) on Multi-Layer And Text "V sel" (153.67mm,84.201mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.245mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5979.304mil|Location2.X=5990.554mil|Location1.Y=3304.98mil|Location2.Y=3316.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5979.304mil|Location2.X=5990.554mil|Location1.Y=3304.98mil|Location2.Y=3316.633mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.254mm) Between Pad P6-20(151.257mm,83.693mm) on Multi-Layer And Text "V sel" (153.67mm,84.201mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3215.588mil|Location2.X=3226.838mil|Location1.Y=2321.855mil|Location2.Y=2333.105mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3215.588mil|Location2.X=3226.838mil|Location1.Y=2321.855mil|Location2.Y=2333.105mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad P8-1(82.677mm,58.293mm) on Multi-Layer And Text "100nF" (75.819mm,59.055mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4596.481mil|Location2.X=4607.731mil|Location1.Y=3615.753mil|Location2.Y=3627.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4596.481mil|Location2.X=4607.731mil|Location1.Y=3615.753mil|Location2.Y=3627.003mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad R1-1(116.194mm,92.583mm) on Top Layer And Track (117.094mm,91.983mm)(117.094mm,93.183mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4612.128mil|Location2.X=4623.378mil|Location1.Y=3663.316mil|Location2.Y=3676.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4612.128mil|Location2.X=4623.378mil|Location1.Y=3663.316mil|Location2.Y=3676.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad R1-2(117.994mm,92.583mm) on Top Layer And Track (117.094mm,91.983mm)(117.094mm,93.183mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5352.702mil|Location2.X=5363.952mil|Location1.Y=2884.627mil|Location2.Y=2895.877mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5352.702mil|Location2.X=5363.952mil|Location1.Y=2884.627mil|Location2.Y=2895.877mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.223mm &lt; 0.254mm) Between Pad R14-1(136.906mm,73.406mm) on Multi-Layer And Track (134.874mm,73.406mm)(135.89mm,73.406mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.223mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5015.568mil|Location2.X=5026.818mil|Location1.Y=2884.375mil|Location2.Y=2895.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5015.568mil|Location2.X=5026.818mil|Location1.Y=2884.375mil|Location2.Y=2895.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.247mm &lt; 0.254mm) Between Pad R14-2(126.746mm,73.406mm) on Multi-Layer And Track (127.762mm,73.406mm)(128.778mm,73.406mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.247mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4856.181mil|Location2.X=4869.535mil|Location1.Y=3252.651mil|Location2.Y=3263.901mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4856.181mil|Location2.X=4869.535mil|Location1.Y=3252.651mil|Location2.Y=3263.901mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.251mm &lt; 0.254mm) Between Pad R15-1(123.571mm,83.566mm) on Multi-Layer And Track (123.571mm,81.534mm)(123.571mm,82.55mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.251mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4856.181mil|Location2.X=4869.571mil|Location1.Y=2916.099mil|Location2.Y=2927.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4856.181mil|Location2.X=4869.571mil|Location1.Y=2916.099mil|Location2.Y=2927.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.251mm &lt; 0.254mm) Between Pad R15-2(123.571mm,73.406mm) on Multi-Layer And Track (123.571mm,74.422mm)(123.571mm,75.438mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.251mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4974.552mil|Location2.X=4985.802mil|Location1.Y=3758.607mil|Location2.Y=3769.857mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4974.552mil|Location2.X=4985.802mil|Location1.Y=3758.607mil|Location2.Y=3769.857mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.039mm &lt; 0.254mm) Between Pad R16-1(127.047mm,94.742mm) on Top Layer And Text "1.1K" (126.365mm,95.758mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.039mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5080.852mil|Location2.X=5092.102mil|Location1.Y=3758.607mil|Location2.Y=3769.857mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5080.852mil|Location2.X=5092.102mil|Location1.Y=3758.607mil|Location2.Y=3769.857mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.039mm &lt; 0.254mm) Between Pad R16-2(129.747mm,94.742mm) on Top Layer And Text "1.1K" (126.365mm,95.758mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.039mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4981.163mil|Location2.X=4988.83mil|Location1.Y=3826.147mil|Location2.Y=3833.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4981.163mil|Location2.X=4988.83mil|Location1.Y=3826.147mil|Location2.Y=3833.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R17-1(127.047mm,97.663mm) on Top Layer And Text "1.1K" (126.365mm,95.758mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5086.131mil|Location2.X=5093.798mil|Location1.Y=3807.702mil|Location2.Y=3815.369mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5086.131mil|Location2.X=5093.798mil|Location1.Y=3807.702mil|Location2.Y=3815.369mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R17-2(129.747mm,97.663mm) on Top Layer And Text "1.1K" (126.365mm,95.758mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4596.481mil|Location2.X=4607.731mil|Location1.Y=3535.753mil|Location2.Y=3547.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4596.481mil|Location2.X=4607.731mil|Location1.Y=3535.753mil|Location2.Y=3547.003mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad R2-1(116.194mm,90.551mm) on Top Layer And Track (117.094mm,89.951mm)(117.094mm,91.151mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4612.128mil|Location2.X=4623.378mil|Location1.Y=3583.316mil|Location2.Y=3596.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4612.128mil|Location2.X=4623.378mil|Location1.Y=3583.316mil|Location2.Y=3596.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad R2-2(117.994mm,90.551mm) on Top Layer And Track (117.094mm,89.951mm)(117.094mm,91.151mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3401.481mil|Location2.X=3412.731mil|Location1.Y=2800.753mil|Location2.Y=2812.003mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3401.481mil|Location2.X=3412.731mil|Location1.Y=2800.753mil|Location2.Y=2812.003mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad R3-1(85.841mm,71.882mm) on Top Layer And Track (86.741mm,71.282mm)(86.741mm,72.482mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.128mil|Location2.X=3428.378mil|Location1.Y=2848.316mil|Location2.Y=2861.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.128mil|Location2.X=3428.378mil|Location1.Y=2848.316mil|Location2.Y=2861.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad R3-2(87.641mm,71.882mm) on Top Layer And Track (86.741mm,71.282mm)(86.741mm,72.482mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3401.481mil|Location2.X=3412.731mil|Location1.Y=2702.958mil|Location2.Y=2714.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3401.481mil|Location2.X=3412.731mil|Location1.Y=2702.958mil|Location2.Y=2714.208mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad R4-1(85.841mm,69.398mm) on Top Layer And Track (86.741mm,68.798mm)(86.741mm,69.998mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.128mil|Location2.X=3428.378mil|Location1.Y=2750.521mil|Location2.Y=2764.043mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.128mil|Location2.X=3428.378mil|Location1.Y=2750.521mil|Location2.Y=2764.043mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.216mm &lt; 0.254mm) Between Pad R4-2(87.641mm,69.398mm) on Top Layer And Track (86.741mm,68.798mm)(86.741mm,69.998mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3667.409mil|Location2.X=3675.076mil|Location1.Y=3414.573mil|Location2.Y=3422.239mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3667.409mil|Location2.X=3675.076mil|Location1.Y=3414.573mil|Location2.Y=3422.239mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-1(92.787mm,86.193mm) on Bottom Layer And Text "1.1K" (97.058mm,85.304mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3771.574mil|Location2.X=3779.241mil|Location1.Y=3367.305mil|Location2.Y=3374.972mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3771.574mil|Location2.X=3779.241mil|Location1.Y=3367.305mil|Location2.Y=3374.972mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-2(95.487mm,86.193mm) on Bottom Layer And Text "1.1K" (97.058mm,85.304mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.239mil|Location2.X=4323.489mil|Location1.Y=3211.875mil|Location2.Y=3223.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.239mil|Location2.X=4323.489mil|Location1.Y=3211.875mil|Location2.Y=3223.125mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.234mm &lt; 0.254mm) Between Pad U1-1(110.617mm,82.55mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.234mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3838.514mil|Location2.Y=3849.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3838.514mil|Location2.Y=3849.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-10(102.997mm,97.79mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3738.514mil|Location2.Y=3749.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3738.514mil|Location2.Y=3749.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-11(102.997mm,95.25mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3638.514mil|Location2.Y=3649.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3638.514mil|Location2.Y=3649.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-12(102.997mm,92.71mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3538.514mil|Location2.Y=3549.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3538.514mil|Location2.Y=3549.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-13(102.997mm,90.17mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3438.514mil|Location2.Y=3449.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3438.514mil|Location2.Y=3449.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-14(102.997mm,87.63mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3338.514mil|Location2.Y=3349.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3338.514mil|Location2.Y=3349.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-15(102.997mm,85.09mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3238.514mil|Location2.Y=3249.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3238.514mil|Location2.Y=3249.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-16(102.997mm,82.55mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3348.294mil|Location2.Y=3359.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3348.294mil|Location2.Y=3359.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-2(110.617mm,85.09mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3448.294mil|Location2.Y=3459.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3448.294mil|Location2.Y=3459.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-3(110.617mm,87.63mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3548.294mil|Location2.Y=3559.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3548.294mil|Location2.Y=3559.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-4(110.617mm,90.17mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3648.294mil|Location2.Y=3659.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3648.294mil|Location2.Y=3659.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-5(110.617mm,92.71mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3748.294mil|Location2.Y=3759.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3748.294mil|Location2.Y=3759.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-6(110.617mm,95.25mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3848.294mil|Location2.Y=3859.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3848.294mil|Location2.Y=3859.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-7(110.617mm,97.79mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3948.294mil|Location2.Y=3959.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4312.351mil|Location2.X=4323.601mil|Location1.Y=3948.294mil|Location2.Y=3959.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U1-8(110.617mm,100.33mm) on Multi-Layer And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3938.514mil|Location2.Y=3949.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.213mil|Location2.X=4097.463mil|Location1.Y=3938.514mil|Location2.Y=3949.764mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U1-9(102.997mm,100.33mm) on Multi-Layer And Track (104.156mm,81.59mm)(104.156mm,101.29mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3209.281mil|Location2.X=3220.531mil|Location1.Y=2389.218mil|Location2.Y=2400.468mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3209.281mil|Location2.X=3220.531mil|Location1.Y=2389.218mil|Location2.Y=2400.468mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.247mm &lt; 0.254mm) Between Pad U2-1(82.296mm,61.778mm) on Multi-Layer And Text "100nF" (75.819mm,59.055mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.247mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.24mil|Location2.X=3208.49mil|Location1.Y=2394.08mil|Location2.Y=2405.33mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.24mil|Location2.X=3208.49mil|Location1.Y=2394.08mil|Location2.Y=2405.33mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.234mm &lt; 0.254mm) Between Pad U2-1(82.296mm,61.778mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.234mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=3020.719mil|Location2.Y=3031.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=3020.719mil|Location2.Y=3031.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-10(74.676mm,77.018mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2920.719mil|Location2.Y=2931.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2920.719mil|Location2.Y=2931.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-11(74.676mm,74.478mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2820.719mil|Location2.Y=2831.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2820.719mil|Location2.Y=2831.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-12(74.676mm,71.938mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2720.719mil|Location2.Y=2731.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2720.719mil|Location2.Y=2731.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-13(74.676mm,69.398mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2620.719mil|Location2.Y=2631.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2620.719mil|Location2.Y=2631.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-14(74.676mm,66.858mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2520.719mil|Location2.Y=2531.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2520.719mil|Location2.Y=2531.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-15(74.676mm,64.318mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2420.719mil|Location2.Y=2431.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=2420.719mil|Location2.Y=2431.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-16(74.676mm,61.778mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2530.499mil|Location2.Y=2541.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2530.499mil|Location2.Y=2541.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-2(82.296mm,64.318mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2630.499mil|Location2.Y=2641.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2630.499mil|Location2.Y=2641.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-3(82.296mm,66.858mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2730.499mil|Location2.Y=2741.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2730.499mil|Location2.Y=2741.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-4(82.296mm,69.398mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2830.499mil|Location2.Y=2841.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2830.499mil|Location2.Y=2841.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-5(82.296mm,71.938mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2930.499mil|Location2.Y=2941.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=2930.499mil|Location2.Y=2941.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-6(82.296mm,74.478mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=3030.499mil|Location2.Y=3041.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=3030.499mil|Location2.Y=3041.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-7(82.296mm,77.018mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=3130.499mil|Location2.Y=3141.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3197.351mil|Location2.X=3208.601mil|Location1.Y=3130.499mil|Location2.Y=3141.749mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.24mm &lt; 0.254mm) Between Pad U2-8(82.296mm,79.558mm) on Multi-Layer And Track (81.136mm,60.818mm)(81.136mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.24mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=3120.719mil|Location2.Y=3131.969mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.213mil|Location2.X=2982.463mil|Location1.Y=3120.719mil|Location2.Y=3131.969mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.248mm &lt; 0.254mm) Between Pad U2-9(74.676mm,79.558mm) on Multi-Layer And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.248mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3564.671mil|Location2.X=3575.921mil|Location1.Y=3147.662mil|Location2.Y=3158.912mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3564.671mil|Location2.X=3575.921mil|Location1.Y=3147.662mil|Location2.Y=3158.912mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.119mm &lt; 0.254mm) Between Pad U4-1(91.186mm,81.153mm) on Multi-Layer And Track (90.661mm,79.934mm)(94.758mm,79.934mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.119mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3693.054mil|Location2.X=3704.304mil|Location1.Y=3149.435mil|Location2.Y=3160.685mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3693.054mil|Location2.X=3704.304mil|Location1.Y=3149.435mil|Location2.Y=3160.685mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.209mm &lt; 0.254mm) Between Pad U4-3(94.234mm,81.153mm) on Multi-Layer And Track (90.661mm,79.934mm)(94.758mm,79.934mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.209mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4700.383mil|Location2.X=4708.05mil|Location1.Y=3760.924mil|Location2.Y=3768.591mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4700.383mil|Location2.X=4708.05mil|Location1.Y=3760.924mil|Location2.Y=3768.591mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad W1-1(119.021mm,95.101mm) on Top Layer And Text "Jmp" (118.423mm,96.715mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4672.108mil|Location2.X=4679.775mil|Location1.Y=3789.199mil|Location2.Y=3796.866mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4672.108mil|Location2.X=4679.775mil|Location1.Y=3789.199mil|Location2.Y=3796.866mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad W1-2(117.961mm,96.161mm) on Top Layer And Text "Jmp" (118.423mm,96.715mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4752.723mil|Location2.X=4763.973mil|Location1.Y=3770.851mil|Location2.Y=3782.101mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4752.723mil|Location2.X=4763.973mil|Location1.Y=3770.851mil|Location2.Y=3782.101mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.043mm &lt; 0.254mm) Between Pad W2-1(121.434mm,96.371mm) on Top Layer And Text "Jmp" (118.423mm,96.715mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.043mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4734.136mil|Location2.X=4741.802mil|Location1.Y=3817.392mil|Location2.Y=3825.058mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4734.136mil|Location2.X=4741.802mil|Location1.Y=3817.392mil|Location2.Y=3825.058mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad W2-2(120.374mm,97.431mm) on Top Layer And Text "Jmp" (118.423mm,96.715mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3356.147mil|Location2.X=3363.814mil|Location1.Y=3208.726mil|Location2.Y=3216.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3356.147mil|Location2.X=3363.814mil|Location1.Y=3208.726mil|Location2.Y=3216.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad W4-1(85.84mm,80.899mm) on Top Layer And Text "Jmp" (83.82mm,81.661mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3316.16mil|Location2.X=3323.827mil|Location1.Y=3208.726mil|Location2.Y=3216.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3316.16mil|Location2.X=3323.827mil|Location1.Y=3208.726mil|Location2.Y=3216.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad W4-2(84.34mm,80.899mm) on Top Layer And Text "Jmp" (83.82mm,81.661mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDQ5Q2EGI5VHLKO0XD1NB5USWYKNCHQWS04OG5LUSPE2E4XM3Q21K"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4133.481mil|Location2.X=4141.148mil|Location1.Y=3880.084mil|Location2.Y=3887.75mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4133.481mil|Location2.X=4141.148mil|Location1.Y=3880.084mil|Location2.Y=3887.75mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (106.934mm,97.79mm) on Bottom Overlay And Text "10uF" (109.347mm,97.155mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.496mil|Location2.X=4288.163mil|Location1.Y=3821.386mil|Location2.Y=3829.052mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.496mil|Location2.X=4288.163mil|Location1.Y=3821.386mil|Location2.Y=3829.052mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (106.934mm,97.79mm) on Bottom Overlay And Text "10uF" (109.347mm,97.155mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2777.456mil|Location2.X=2785.123mil|Location1.Y=2539.933mil|Location2.Y=2547.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2777.456mil|Location2.X=2785.123mil|Location1.Y=2539.933mil|Location2.Y=2547.599mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (68.787mm,63.754mm) on Top Overlay And Text "10uF" (66.395mm,63.119mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2629.631mil|Location2.X=2637.297mil|Location1.Y=2481.167mil|Location2.Y=2488.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2629.631mil|Location2.X=2637.297mil|Location1.Y=2481.167mil|Location2.Y=2488.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (68.787mm,63.754mm) on Top Overlay And Text "10uF" (66.395mm,63.119mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3059.344mil|Location2.X=3070.594mil|Location1.Y=2384.602mil|Location2.Y=2395.852mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3059.344mil|Location2.X=3070.594mil|Location1.Y=2384.602mil|Location2.Y=2395.852mil|Absolute=True">Silk To Silk Clearance Constraint: (0.013mm &lt; 0.254mm) Between Arc (78.486mm,60.818mm) on Top Overlay And Text "100nF" (75.819mm,59.055mm) on Top Overlay Silk Text to Silk Clearance [0.013mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3022.001mil|Location2.X=3029.668mil|Location1.Y=3065.716mil|Location2.Y=3073.382mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3022.001mil|Location2.X=3029.668mil|Location1.Y=3065.716mil|Location2.Y=3073.382mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (78.613mm,77.018mm) on Bottom Overlay And Text "10uF" (81.153mm,76.454mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3168.574mil|Location2.X=3176.241mil|Location1.Y=3006.883mil|Location2.Y=3014.549mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3168.574mil|Location2.X=3176.241mil|Location1.Y=3006.883mil|Location2.Y=3014.549mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (78.613mm,77.018mm) on Bottom Overlay And Text "10uF" (81.153mm,76.454mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3629.285mil|Location2.X=3636.952mil|Location1.Y=2897.211mil|Location2.Y=2904.878mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3629.285mil|Location2.X=3636.952mil|Location1.Y=2897.211mil|Location2.Y=2904.878mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (94.234mm,74.335mm) on Top Overlay And Text "10uF" (91.694mm,73.66mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3777.45mil|Location2.X=3785.117mil|Location1.Y=2956.147mil|Location2.Y=2963.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3777.45mil|Location2.X=3785.117mil|Location1.Y=2956.147mil|Location2.Y=2963.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (94.234mm,74.335mm) on Top Overlay And Text "10uF" (91.694mm,73.66mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3793.346mil|Location2.X=3801.012mil|Location1.Y=3261.167mil|Location2.Y=3268.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3793.346mil|Location2.X=3801.012mil|Location1.Y=3261.167mil|Location2.Y=3268.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (98.298mm,83.693mm) on Top Overlay And Text "10uF" (96.139mm,82.931mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3934.847mil|Location2.X=3942.514mil|Location1.Y=3259.435mil|Location2.Y=3267.102mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3934.847mil|Location2.X=3942.514mil|Location1.Y=3259.435mil|Location2.Y=3267.102mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (98.298mm,83.693mm) on Top Overlay And Text "10uF" (96.139mm,82.931mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5067.024mil|Location2.X=5080.35mil|Location1.Y=3758.646mil|Location2.Y=3769.896mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5067.024mil|Location2.X=5080.35mil|Location1.Y=3758.646mil|Location2.Y=3769.896mil|Absolute=True">Silk To Silk Clearance Constraint: (0.06mm &lt; 0.254mm) Between Text "1.1K" (126.365mm,95.758mm) on Top Overlay And Track (127.997mm,95.492mm)(128.797mm,95.492mm) on Top Overlay Silk Text to Silk Clearance [0.06mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5068.651mil|Location2.X=5076.317mil|Location1.Y=3813.508mil|Location2.Y=3821.174mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5068.651mil|Location2.X=5076.317mil|Location1.Y=3813.508mil|Location2.Y=3821.174mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "1.1K" (126.365mm,95.758mm) on Top Overlay And Track (127.997mm,96.913mm)(128.797mm,96.913mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3697.399mil|Location2.X=3705.066mil|Location1.Y=3357.86mil|Location2.Y=3365.526mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3697.399mil|Location2.X=3705.066mil|Location1.Y=3357.86mil|Location2.Y=3365.526mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "1.1K" (97.058mm,85.304mm) on Bottom Overlay And Track (93.737mm,85.443mm)(94.537mm,85.443mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.396mil|Location2.X=3715.063mil|Location1.Y=3417.377mil|Location2.Y=3425.044mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3707.396mil|Location2.X=3715.063mil|Location1.Y=3417.377mil|Location2.Y=3425.044mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "1.1K" (97.058mm,85.304mm) on Bottom Overlay And Track (93.737mm,86.943mm)(94.537mm,86.943mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4139.33mil|Location2.X=4150.58mil|Location1.Y=3987.741mil|Location2.Y=3998.991mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4139.33mil|Location2.X=4150.58mil|Location1.Y=3987.741mil|Location2.Y=3998.991mil|Absolute=True">Silk To Silk Clearance Constraint: (0.083mm &lt; 0.254mm) Between Text "100nF" (103.251mm,101.6mm) on Top Overlay And Track (104.156mm,101.29mm)(109.457mm,101.29mm) on Top Overlay Silk Text to Silk Clearance [0.083mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4296.889mil|Location2.X=4308.139mil|Location1.Y=3987.929mil|Location2.Y=3999.356mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4296.889mil|Location2.X=4308.139mil|Location1.Y=3987.929mil|Location2.Y=3999.356mil|Absolute=True">Silk To Silk Clearance Constraint: (0.253mm &lt; 0.254mm) Between Text "100nF" (103.251mm,101.6mm) on Top Overlay And Track (109.457mm,81.59mm)(109.457mm,101.29mm) on Top Overlay Silk Text to Silk Clearance [0.253mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2984.315mil|Location2.X=2995.565mil|Location1.Y=2384.448mil|Location2.Y=2395.698mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2984.315mil|Location2.X=2995.565mil|Location1.Y=2384.448mil|Location2.Y=2395.698mil|Absolute=True">Silk To Silk Clearance Constraint: (0.11mm &lt; 0.254mm) Between Text "100nF" (75.819mm,59.055mm) on Top Overlay And Track (75.835mm,60.818mm)(75.835mm,80.518mm) on Top Overlay Silk Text to Silk Clearance [0.11mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2989.352mil|Location2.X=3000.602mil|Location1.Y=2384.602mil|Location2.Y=2395.852mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2989.352mil|Location2.X=3000.602mil|Location1.Y=2384.602mil|Location2.Y=2395.852mil|Absolute=True">Silk To Silk Clearance Constraint: (0.013mm &lt; 0.254mm) Between Text "100nF" (75.819mm,59.055mm) on Top Overlay And Track (75.835mm,60.818mm)(77.851mm,60.818mm) on Top Overlay Silk Text to Silk Clearance [0.013mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3109.356mil|Location2.X=3120.606mil|Location1.Y=2384.602mil|Location2.Y=2395.852mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3109.356mil|Location2.X=3120.606mil|Location1.Y=2384.602mil|Location2.Y=2395.852mil|Absolute=True">Silk To Silk Clearance Constraint: (0.013mm &lt; 0.254mm) Between Text "100nF" (75.819mm,59.055mm) on Top Overlay And Track (79.121mm,60.818mm)(81.136mm,60.818mm) on Top Overlay Silk Text to Silk Clearance [0.013mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3203.796mil|Location2.X=3215.046mil|Location1.Y=2319.375mil|Location2.Y=2330.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3203.796mil|Location2.X=3215.046mil|Location1.Y=2319.375mil|Location2.Y=2330.625mil|Absolute=True">Silk To Silk Clearance Constraint: (0.025mm &lt; 0.254mm) Between Text "100nF" (75.819mm,59.055mm) on Top Overlay And Track (81.407mm,57.023mm)(81.407mm,59.563mm) on Top Overlay Silk Text to Silk Clearance [0.025mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3211.073mil|Location2.X=3218.739mil|Location1.Y=2341.167mil|Location2.Y=2348.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3211.073mil|Location2.X=3218.739mil|Location1.Y=2341.167mil|Location2.Y=2348.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "100nF" (75.819mm,59.055mm) on Top Overlay And Track (81.407mm,59.563mm)(101.727mm,59.563mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5271.17mil|Location2.X=5278.837mil|Location1.Y=2845.645mil|Location2.Y=2853.311mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5271.17mil|Location2.X=5278.837mil|Location1.Y=2845.645mil|Location2.Y=2853.311mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "10M" (134.239mm,73.914mm) on Top Overlay And Track (128.778mm,72.39mm)(134.874mm,72.39mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4821.167mil|Location2.X=4828.833mil|Location1.Y=3022.138mil|Location2.Y=3029.804mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4821.167mil|Location2.X=4828.833mil|Location1.Y=3022.138mil|Location2.Y=3029.804mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "27K" (124.054mm,76.073mm) on Top Overlay And Track (122.555mm,75.438mm)(122.555mm,81.534mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4565.383mil|Location2.X=4573.05mil|Location1.Y=3096.428mil|Location2.Y=3104.095mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4565.383mil|Location2.X=4573.05mil|Location1.Y=3096.428mil|Location2.Y=3104.095mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "33pF" (113.665mm,77.216mm) on Top Overlay And Track (116.139mm,78.752mm)(116.939mm,78.752mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4626.936mil|Location2.X=4634.603mil|Location1.Y=3381.134mil|Location2.Y=3388.801mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4626.936mil|Location2.X=4634.603mil|Location1.Y=3381.134mil|Location2.Y=3388.801mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "33pF" (117.856mm,83.439mm) on Top Overlay And Track (117.614mm,85.88mm)(117.614mm,86.68mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3636.164mil|Location2.X=3643.83mil|Location1.Y=2597.28mil|Location2.Y=2604.947mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3636.164mil|Location2.X=3643.83mil|Location1.Y=2597.28mil|Location2.Y=2604.947mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "33pF" (92.202mm,64.516mm) on Top Overlay And Track (92.183mm,66.07mm)(92.983mm,66.07mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3746.128mil|Location2.X=3753.794mil|Location1.Y=2515.047mil|Location2.Y=2522.713mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3746.128mil|Location2.X=3753.794mil|Location1.Y=2515.047mil|Location2.Y=2522.713mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "33pF" (92.202mm,64.516mm) on Top Overlay And Track (94.85mm,63.978mm)(95.65mm,63.978mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6006.38mil|Location2.X=6017.63mil|Location1.Y=2439.433mil|Location2.Y=2452.957mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6006.38mil|Location2.X=6017.63mil|Location1.Y=2439.433mil|Location2.Y=2452.957mil|Absolute=True">Silk To Silk Clearance Constraint: (0.175mm &lt; 0.254mm) Between Text "Digital" (154.432mm,62.23mm) on Top Overlay And Track (147.447mm,62.103mm)(152.527mm,62.103mm) on Top Overlay Silk Text to Silk Clearance [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6006.353mil|Location2.X=6017.603mil|Location1.Y=2444.375mil|Location2.Y=2455.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6006.353mil|Location2.X=6017.603mil|Location1.Y=2444.375mil|Location2.Y=2455.625mil|Absolute=True">Silk To Silk Clearance Constraint: (0.154mm &lt; 0.254mm) Between Text "Digital" (154.432mm,62.23mm) on Top Overlay And Track (152.527mm,62.103mm)(152.527mm,107.823mm) on Top Overlay Silk Text to Silk Clearance [0.154mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5999.208mil|Location2.X=6006.874mil|Location1.Y=2916.167mil|Location2.Y=2923.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5999.208mil|Location2.X=6006.874mil|Location1.Y=2916.167mil|Location2.Y=2923.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "I sel" (153.924mm,74.168mm) on Top Overlay And Track (152.527mm,62.103mm)(152.527mm,107.823mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6056.167mil|Location2.X=6063.833mil|Location1.Y=2926.164mil|Location2.Y=2933.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6056.167mil|Location2.X=6063.833mil|Location1.Y=2926.164mil|Location2.Y=2933.83mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "I sel" (153.924mm,74.168mm) on Top Overlay And Track (153.924mm,73.152mm)(153.924mm,81.534mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6001.167mil|Location2.X=6008.833mil|Location1.Y=3311.167mil|Location2.Y=3318.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6001.167mil|Location2.X=6008.833mil|Location1.Y=3311.167mil|Location2.Y=3318.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "V sel" (153.67mm,84.201mm) on Top Overlay And Track (152.527mm,62.103mm)(152.527mm,107.823mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6049.907mil|Location2.X=6061.157mil|Location1.Y=3329.369mil|Location2.Y=3340.619mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6049.907mil|Location2.X=6061.157mil|Location1.Y=3329.369mil|Location2.Y=3340.619mil|Absolute=True">Silk To Silk Clearance Constraint: (0.027mm &lt; 0.254mm) Between Text "V sel" (153.67mm,84.201mm) on Top Overlay And Track (153.924mm,83.312mm)(153.924mm,91.694mm) on Top Overlay Silk Text to Silk Clearance [0.027mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDTID2U4FOEVMPO1IMM1ETRNO1BMMJUOUHXZ5CLAMQGRMJNEYIWZED"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Room U_Ports (Bounding Region = (54.737mm, 55.753mm, 157.988mm, 108.839mm) (InComponentClass('U_Ports'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2155mil|Location2.X=6220mil|Location1.Y=2195mil|Location2.Y=4323mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\Projects\Cathodic Datalogger\Borad\1398.01.10\pcbDataLogger.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2155mil|Location2.X=6220mil|Location1.Y=2195mil|Location2.Y=4323mil|Absolute=True">Room Definition: Between DIP Component P6-Digital (148.717mm,106.553mm) on Top Layer And Room U_Ports (Bounding Region = (54.737mm, 55.753mm, 157.988mm, 108.839mm) (InComponentClass('U_Ports')) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
